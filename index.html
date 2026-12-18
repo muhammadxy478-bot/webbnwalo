@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LumixaTech — Modern Websites, Apps &amp; AI Solutions</title>
+  <meta name="description" content="LumixaTech builds fast, modern websites, mobile apps, AI solutions, and high-converting SEO campaigns. Apne business ko online lao!" />
+
+  <!-- Google Fonts (gracefully falls back to system sans-serif if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro-locked">
+  <!-- =========================================================================
+       CUSTOM VOICEOVER AUDIO PLACEHOLDER
+       Drop your own recorded MP3 named "website-bnwalo.mp3" in this folder!
+       If the file is missing or cannot play, script.js automatically falls back
+       to the energetic Web Speech API ("Website Bnwalo!") voice.
+       ========================================================================= -->
+  <audio id="customVoiceAudio" preload="auto">
+    <source src="website-bnwalo.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- =========================================================================
+       1. OPENING ANIMATION OVERLAY (HERO INTRO)
+       ========================================================================= -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="LumixaTech Animated Intro">
+    <!-- Subtle energetic studio background pattern & geometric accents -->
+    <div class="intro-bg-grid" aria-hidden="true"></div>
+    <div class="intro-blob intro-blob-1" aria-hidden="true"></div>
+    <div class="intro-blob intro-blob-2" aria-hidden="true"></div>
+    <div class="intro-blob intro-blob-3" aria-hidden="true"></div>
+
+    <!-- Top Bar inside Intro: Brand Pill + Sound/Skip Controls -->
+    <header class="intro-topbar">
+      <div class="intro-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#0F172A"/>
+            <path d="M10 25V11H14.5V21H22.5V25H10Z" fill="#FFFFFF"/>
+            <circle cx="24" cy="13" r="4" fill="#FF4D2D"/>
+          </svg>
+        </span>
+        <span class="intro-brand-name">LumixaTech</span>
+      </div>
+
+      <div class="intro-controls">
+        <button id="introReplaySoundBtn" class="intro-icon-btn" type="button" title="Replay 'Website Bnwalo!' sound" aria-label="Replay voiceover">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span>Replay Voice</span>
+        </button>
+
+        <button id="introMuteBtn" class="intro-icon-btn" type="button" title="Mute or unmute sound" aria-label="Toggle mute" aria-pressed="false">
+          <svg class="icon-unmuted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg class="icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span class="mute-label">Sound On</span>
+        </button>
+
+        <button id="introSkipTopBtn" class="intro-skip-pill" type="button">
+          Skip Intro &rarr;
+        </button>
+      </div>
+    </header>
+
+    <!-- Start Prompt Gate (Ensures browser allows Web Speech / Audio playback on first click/tap) -->
+    <div id="introStartGate" class="intro-start-gate">
+      <div class="start-gate-badge">
+        <span class="pulse-dot"></span>
+        <span>Turn up your volume for the full vibe</span>
+      </div>
+      <h1 class="start-gate-title">
+        Ready to take your business <span class="text-accent">online?</span>
+      </h1>
+      <button id="startIntroBtn" class="start-glow-btn" type="button">
+        <span class="btn-shine" aria-hidden="true"></span>
+        <span>Click to Start / Awaaz Suno 🔊</span>
+      </button>
+      <p class="start-gate-hint">Tap anywhere on the screen to start the show</p>
+    </div>
+
+    <!-- Animated Stage (Visible once user clicks Start) -->
+    <div id="introStage" class="intro-stage" aria-hidden="true">
+      <!-- Track & Ground -->
+      <div class="stage-track">
+        <!-- Comic Speed Lines that flash while running -->
+        <div class="speed-lines" aria-hidden="true">
+          <span class="speed-line sl-1"></span>
+          <span class="speed-line sl-2"></span>
+          <span class="speed-line sl-3"></span>
+          <span class="speed-line sl-4"></span>
+        </div>
+
+        <!-- Running Character Wrapper (Sprints from left to center, then bounces/pants) -->
+        <div id="runnerActor" class="runner-actor">
+          <!-- Playful Speech Bubble that pops in when he stops -->
+          <div class="speech-bubble" role="status" aria-live="polite">
+            <span class="speech-sparkle" aria-hidden="true">✨</span>
+            <span class="speech-text">Apne business ko online lao!</span>
+          </div>
+
+          <!-- Dust Puffs behind his sneakers -->
+          <div class="dust-cloud" aria-hidden="true">
+            <span class="dust dust-1"></span>
+            <span class="dust dust-2"></span>
+            <span class="dust dust-3"></span>
+          </div>
+
+          <!-- Pure Inline SVG: Lively Cartoon Running Man Holding "WEBSITE BNWALO!" Signboard -->
+          <svg class="runner-svg" viewBox="0 0 360 350" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated cartoon runner holding a signboard saying WEBSITE BNWALO!">
+            <defs>
+              <!-- Wooden / Modern Signboard Gradients -->
+              <linearGradient id="woodFrame" x1="0" y1="0" x2="360" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D97706"/>
+                <stop offset="50%" stop-color="#B45309"/>
+                <stop offset="100%" stop-color="#92400E"/>
+              </linearGradient>
+              <linearGradient id="boardFace" x1="25" y1="18" x2="335" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFBEB"/>
+                <stop offset="100%" stop-color="#FEF3C7"/>
+              </linearGradient>
+              <linearGradient id="shirtGrad" x1="150" y1="175" x2="215" y2="255" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#1D4ED8"/>
+              </linearGradient>
+              <linearGradient id="accentRibbon" x1="18" y1="10" x2="342" y2="10" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF4D2D"/>
+                <stop offset="100%" stop-color="#FF7A00"/>
+              </linearGradient>
+              <filter id="boardShadow" x="0" y="0" width="360" height="145" filterUnits="userSpaceOnUse">
+                <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+
+            <!-- Ground Contact Shadow -->
+            <ellipse class="runner-shadow" cx="180" cy="336" rx="68" ry="10" fill="#0F172A" fill-opacity="0.14"/>
+
+            <!-- Whole Character Bounce Group -->
+            <g class="character-body-bounce">
+              <!-- ==================== BACK LEG ==================== -->
+              <g class="leg-back">
+                <!-- Thigh + Calf -->
+                <path d="M174 246 L154 282 L134 312" stroke="#1E293B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Sneaker -->
+                <path d="M124 310 C124 303 140 301 151 307 L157 316 C159 319 156 323 152 323 L125 323 C121 323 121 315 124 310 Z" fill="#FF4D2D"/>
+                <path d="M123 320 H156" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- ==================== FRONT LEG ==================== -->
+              <g class="leg-front">
+                <!-- Thigh + Calf -->
+                <path d="M192 246 L216 278 L206 314" stroke="#0F172A" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Sneaker -->
+                <path d="M198 312 C198 304 218 302 230 309 L236 317 C238 320 235 324 231 324 L200 324 C196 324 196 316 198 312 Z" fill="#FF4D2D"/>
+                <path d="M198 321 H235" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="215" cy="313" r="2.2" fill="#FFFFFF"/>
+              </g>
+
+              <!-- ==================== BACK ARM (Holding left side of board) ==================== -->
+              <g class="arm-left">
+                <path d="M158 190 C134 176 112 154 114 118" stroke="#1D4ED8" stroke-width="15" stroke-linecap="round"/>
+                <path d="M124 148 C116 138 113 128 114 116" stroke="#F6B98E" stroke-width="13" stroke-linecap="round"/>
+                <!-- Left Hand gripping board -->
+                <circle cx="114" cy="113" r="10" fill="#F6B98E" stroke="#D98E5F" stroke-width="2"/>
+              </g>
+
+              <!-- ==================== TORSO + FLUTTERING TIE ==================== -->
+              <g class="torso-group">
+                <!-- Hoodie/Shirt Body -->
+                <path d="M150 182 C150 172 162 168 182 168 C202 168 214 174 214 185 L210 250 C209 257 198 260 182 260 C166 260 154 256 153 249 L150 182 Z" fill="url(#shirtGrad)"/>
+                <!-- Crisp White Collar -->
+                <path d="M168 170 L182 186 L196 170" fill="#FFFFFF"/>
+                <!-- Energetic Coral Tie fluttering behind -->
+                <path class="flutter-tie" d="M182 178 L175 210 L182 222 L189 210 Z" fill="#FF4D2D"/>
+                <!-- Shirt Pocket Detail -->
+                <rect x="190" y="196" width="14" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.25"/>
+              </g>
+
+              <!-- ==================== FRONT ARM (Holding right side of board) ==================== -->
+              <g class="arm-right">
+                <path d="M206 190 C230 176 248 152 246 118" stroke="#2563EB" stroke-width="15" stroke-linecap="round"/>
+                <path d="M236 148 C244 138 247 128 246 116" stroke="#F6B98E" stroke-width="13" stroke-linecap="round"/>
+                <!-- Right Hand gripping board -->
+                <circle cx="246" cy="113" r="10" fill="#F6B98E" stroke="#D98E5F" stroke-width="2"/>
+              </g>
+
+              <!-- ==================== HEAD + EXPRESSIVE FACE ==================== -->
+              <g class="head-group">
+                <!-- Neck -->
+                <rect x="174" y="156" width="16" height="16" rx="6" fill="#EBA678"/>
+                <!-- Back Ear -->
+                <circle cx="156" cy="140" r="7" fill="#F6B98E"/>
+                <!-- Face Circle -->
+                <circle cx="183" cy="138" r="27" fill="#F6B98E"/>
+                <!-- Rosy Cheeks (Excited exertion) -->
+                <ellipse cx="169" cy="145" rx="5.5" ry="3.2" fill="#FF6B6B" fill-opacity="0.38"/>
+                <ellipse cx="201" cy="145" rx="5.5" ry="3.2" fill="#FF6B6B" fill-opacity="0.38"/>
+                <!-- Stylized Swept-Back Hair + Headband -->
+                <path d="M155 135 C154 114 172 104 192 108 C207 111 213 121 211 131 C204 123 191 122 178 124 C166 126 161 132 155 135 Z" fill="#0F172A"/>
+                <!-- Cool Coral Sport Headband with flying tails -->
+                <path d="M156 126 Q184 118 209 127" stroke="#FF4D2D" stroke-width="6" stroke-linecap="round"/>
+                <path class="headband-tail" d="M156 126 C142 122 132 128 124 122" stroke="#FF4D2D" stroke-width="5" stroke-linecap="round"/>
+                <path class="headband-tail" d="M155 129 C142 132 135 138 127 136" stroke="#FF7A00" stroke-width="4" stroke-linecap="round"/>
+                <!-- Eyes (blinking) -->
+                <g class="eyes-group">
+                  <ellipse cx="176" cy="136" rx="3.4" ry="4.2" fill="#0F172A"/>
+                  <ellipse cx="195" cy="136" rx="3.4" ry="4.2" fill="#0F172A"/>
+                  <circle cx="177.2" cy="134.5" r="1.2" fill="#FFFFFF"/>
+                  <circle cx="196.2" cy="134.5" r="1.2" fill="#FFFFFF"/>
+                </g>
+                <!-- Excited Eyebrows -->
+                <path d="M170 128 Q176 125 181 128" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M190 128 Q195 125 201 128" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Happy Open Shouting / Panting Mouth -->
+                <path class="mouth-shape" d="M175 147 Q185 150 196 147 C196 157 175 157 175 147 Z" fill="#991B1B"/>
+                <path d="M178 148 H193" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                <ellipse cx="185.5" cy="153.5" rx="4.5" ry="2.2" fill="#FB7185"/>
+                <!-- Cute Animated Sweat Drop (visible when panting!) -->
+                <path class="sweat-drop" d="M214 123 C214 123 220 131 220 135 C220 138.3 217.3 141 214 141 C210.7 141 208 138.3 208 135 C208 131 214 123 214 123 Z" fill="#38BDF8"/>
+              </g>
+
+              <!-- ==================== BIG WOODEN / MODERN SIGNBOARD ==================== -->
+              <g class="signboard-group" filter="url(#boardShadow)">
+                <!-- Two sturdy wooden grip posts -->
+                <rect x="108" y="96" width="12" height="30" rx="5" fill="#92400E"/>
+                <rect x="240" y="96" width="12" height="30" rx="5" fill="#92400E"/>
+
+                <!-- Outer Wooden Signboard Frame -->
+                <rect x="16" y="14" width="328" height="96" rx="18" fill="url(#woodFrame)" stroke="#78350F" stroke-width="3"/>
+
+                <!-- Inner Crisp Modern Board Surface -->
+                <rect x="26" y="23" width="308" height="78" rx="12" fill="url(#boardFace)"/>
+
+                <!-- Top Bold Accent Strip -->
+                <rect x="26" y="23" width="308" height="10" rx="5" fill="url(#accentRibbon)"/>
+
+                <!-- Corner Wood Bolts / Rivets -->
+                <circle cx="38" cy="40" r="3.2" fill="#D97706"/>
+                <circle cx="322" cy="40" r="3.2" fill="#D97706"/>
+                <circle cx="38" cy="89" r="3.2" fill="#D97706"/>
+                <circle cx="322" cy="89" r="3.2" fill="#D97706"/>
+
+                <!-- MAIN BOLD READABLE SIGNBOARD TEXT -->
+                <text x="180" y="69" text-anchor="middle" font-family="'Outfit', 'Segoe UI', sans-serif" font-weight="900" font-size="29" letter-spacing="0.8" fill="#0F172A">
+                  WEBSITE BNWALO!
+                </text>
+
+                <!-- Small Playful Accent Tagline Inside Bottom of Signboard -->
+                <rect x="92" y="77" width="176" height="18" rx="9" fill="#FF4D2D"/>
+                <text x="180" y="89.5" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.6" fill="#FFFFFF">
+                  ★ FAST • MODERN • AI-POWERED ★
+                </text>
+
+                <!-- Hands overlapping bottom lip of board for natural grip -->
+                <circle cx="114" cy="111" r="9.5" fill="#F6B98E" stroke="#D98E5F" stroke-width="2"/>
+                <circle cx="246" cy="111" r="9.5" fill="#F6B98E" stroke="#D98E5F" stroke-width="2"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Clean Ground Line -->
+        <div class="ground-line" aria-hidden="true"></div>
+      </div>
+
+      <!-- Bottom Action Area (Appears after runner stops) -->
+      <div id="introExitBar" class="intro-exit-bar">
+        <p class="intro-tagline">Websites, Apps &amp; AI Solutions that actually bring customers.</p>
+        <div class="intro-exit-actions">
+          <button id="enterSiteBtn" class="btn btn-primary btn-lg" type="button">
+            Enter Website
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div class="auto-enter-wrap" aria-hidden="true">
+          <span class="auto-enter-label">Opening main site...</span>
+          <div class="auto-enter-track">
+            <div id="autoEnterProgress" class="auto-enter-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. MAIN AGENCY WEBSITE (CLEAN, LIGHT MODERN THEME)
+       ========================================================================= -->
+  <div id="mainSite" class="main-site">
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="navbar" id="navbar">
+      <div class="container navbar-inner">
+        <a href="#hero" class="nav-brand" aria-label="LumixaTech Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="#0F172A"/>
+              <path d="M10 25V11H14.5V21H22.5V25H10Z" fill="#FFFFFF"/>
+              <circle cx="24" cy="13" r="4" fill="#FF4D2D"/>
+            </svg>
+          </span>
+          <span class="brand-text">Lumixa<span class="text-accent">Tech</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="navReplayIntroBtn" class="btn-icon-pill" type="button" title="Replay 'Website Bnwalo!' Intro">
+            <span aria-hidden="true">🔊</span>
+            <span class="hide-sm">Replay Intro</span>
+          </button>
+          <a href="#contact" class="btn btn-primary">Get a Quote</a>
+          <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== HERO SECTION ==================== -->
+      <section class="hero" id="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-pill">
+              <span class="pill-dot"></span>
+              <span>Available for Q1 &amp; Q2 Projects — Fast 7-Day Launch</span>
+            </div>
+
+            <h1 class="hero-title">
+              Modern Websites, Apps &amp; <span class="gradient-text">AI Solutions</span>
+            </h1>
+
+            <p class="hero-subtext">
+              We design and engineer high-converting websites, native mobile apps, and practical AI automations that turn visitors into loyal paying customers. <strong>Apne business ko online lao</strong> with a team obsessed with speed and craft.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="https://wa.me/923001234567?text=Salam%20LumixaTech!%20Mujhe%20apne%20business%20ke%20liye%20website%20bnwani%20hai." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+                </svg>
+                Chat on WhatsApp
+              </a>
+              <a href="#contact" class="btn btn-outline btn-lg">
+                Start a Project
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <strong>140+</strong>
+                <span>Projects Launched</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-item">
+                <strong>99.4%</strong>
+                <span>Client Satisfaction</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-item">
+                <strong>3.2x</strong>
+                <span>Avg. Lead Growth</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side: Interactive Agency Preview Visual (Pure HTML/CSS/SVG) -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="showcase-card">
+              <div class="showcase-browser-bar">
+                <div class="browser-dots">
+                  <span class="dot-red"></span>
+                  <span class="dot-yellow"></span>
+                  <span class="dot-green"></span>
+                </div>
+                <div class="browser-url">lumixatech.dev/live-preview</div>
+                <span class="browser-badge">LIVE</span>
+              </div>
+
+              <div class="showcase-body">
+                <div class="metric-row">
+                  <div class="metric-tile tile-blue">
+                    <span class="metric-label">PageSpeed Score</span>
+                    <div class="metric-val">99<span>/100</span></div>
+                    <div class="mini-bar"><span style="width: 99%"></span></div>
+                  </div>
+                  <div class="metric-tile tile-coral">
+                    <span class="metric-label">Monthly Leads</span>
+                    <div class="metric-val">+284%</div>
+                    <div class="mini-sparkline">
+                      <svg viewBox="0 0 110 30" fill="none">
+                        <path d="M4 26 L24 20 L44 22 L66 11 L86 13 L106 3" stroke="#FF4D2D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ai-status-panel">
+                  <div class="ai-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 0 8h-2v2a4 4 0 0 1-8 0v-2H6a4 4 0 0 1 0-8h2V6a4 4 0 0 1 4-4z"/>
+                    </svg>
+                  </div>
+                  <div class="ai-copy">
+                    <strong>AI Lead Assistant Active</strong>
+                    <span>Auto-qualifying WhatsApp &amp; web inquiries 24/7</span>
+                  </div>
+                  <span class="ai-tag">AI</span>
+                </div>
+
+                <div class="deliverable-chips">
+                  <span>⚡ Ultra-Fast UI</span>
+                  <span>📱 Mobile-First</span>
+                  <span>🔍 SEO Ready</span>
+                  <span>🤖 AI Agents</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Mini Badge -->
+            <div class="floating-badge">
+              <span class="fb-emoji">🚀</span>
+              <div>
+                <strong>Website Bnwalo!</strong>
+                <small>From idea to live in 7 days</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SERVICES GRID ==================== -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">What We Build</span>
+            <h2 class="section-title">Everything You Need to Win Online</h2>
+            <p class="section-subtitle">
+              Full-stack design, engineering, and growth — built cleanly under one roof without agency bloat.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <!-- Service 1 -->
+            <article class="service-card reveal">
+              <div class="service-icon icon-blue">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <h3>Web Development</h3>
+              <p>Blazing-fast business websites, SaaS platforms, and high-converting e-commerce stores crafted for every screen.</p>
+              <ul class="service-list">
+                <li>Custom React, Next.js &amp; WordPress</li>
+                <li>E-commerce &amp; Payment Gateways</li>
+                <li>95+ Core Web Vitals Speed</li>
+              </ul>
+            </article>
+
+            <!-- Service 2 -->
+            <article class="service-card reveal">
+              <div class="service-icon icon-coral">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <h3>Mobile Apps</h3>
+              <p>Smooth, reliable iOS and Android apps built with Flutter and React Native that users love opening every day.</p>
+              <ul class="service-list">
+                <li>Cross-Platform iOS &amp; Android</li>
+                <li>Real-Time Tracking &amp; Push Alerts</li>
+                <li>App Store &amp; Play Store Launch</li>
+              </ul>
+            </article>
+
+            <!-- Service 3 -->
+            <article class="service-card reveal">
+              <div class="service-icon icon-purple">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4"></path>
+                  <path d="M12 18v4"></path>
+                  <path d="M4.93 4.93l2.83 2.83"></path>
+                  <path d="M16.24 16.24l2.83 2.83"></path>
+                  <path d="M2 12h4"></path>
+                  <path d="M18 12h4"></path>
+                  <circle cx="12" cy="12" r="4"></circle>
+                </svg>
+              </div>
+              <h3>AI &amp; Data Science</h3>
+              <p>Custom AI chatbots, WhatsApp sales agents, workflow automation, and smart analytics dashboards tailored to your data.</p>
+              <ul class="service-list">
+                <li>24/7 AI Customer Support Bots</li>
+                <li>Predictive Business Dashboards</li>
+                <li>Document &amp; CRM Automation</li>
+              </ul>
+            </article>
+
+            <!-- Service 4 -->
+            <article class="service-card reveal">
+              <div class="service-icon icon-emerald">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+              </div>
+              <h3>SEO &amp; Digital Marketing</h3>
+              <p>Rank higher on Google, run profitable Meta &amp; Google Ads, and turn your website into a steady lead machine.</p>
+              <ul class="service-list">
+                <li>Technical &amp; Local Google SEO</li>
+                <li>Performance Ads &amp; Funnels</li>
+                <li>Conversion Rate Optimization</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PORTFOLIO SHOWCASE ==================== -->
+      <section class="section section-alt" id="portfolio">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <span class="section-eyebrow">Selected Work</span>
+              <h2 class="section-title">Portfolio Showcase</h2>
+            </div>
+
+            <!-- Interactive Category Filters -->
+            <div class="portfolio-filters" role="tablist" aria-label="Filter portfolio projects">
+              <button class="filter-btn active" type="button" data-filter="all">All</button>
+              <button class="filter-btn" type="button" data-filter="web">Web</button>
+              <button class="filter-btn" type="button" data-filter="mobile">Mobile</button>
+              <button class="filter-btn" type="button" data-filter="ai">AI &amp; Growth</button>
+            </div>
+          </div>
+
+          <div class="portfolio-grid">
+            <!-- Project 1 -->
+            <article class="portfolio-card reveal" data-category="web">
+              <div class="portfolio-thumb thumb-finflow">
+                <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="400" height="240" fill="#EFF6FF"/>
+                  <rect x="28" y="24" width="344" height="192" rx="14" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="2"/>
+                  <rect x="48" y="46" width="110" height="14" rx="7" fill="#2563EB"/>
+                  <rect x="48" y="72" width="175" height="9" rx="4.5" fill="#CBD5E1"/>
+                  <rect x="48" y="102" width="90" height="90" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+                  <rect x="62" y="152" width="14" height="28" rx="4" fill="#93C5FD"/>
+                  <rect x="84" y="136" width="14" height="44" rx="4" fill="#3B82F6"/>
+                  <rect x="106" y="118" width="14" height="62" rx="4" fill="#1D4ED8"/>
+                  <rect x="154" y="102" width="198" height="90" rx="10" fill="#0F172A"/>
+                  <path d="M174 166 L210 144 L248 152 L292 122 L332 130" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="292" cy="122" r="6" fill="#FF4D2D"/>
+                </svg>
+                <span class="portfolio-badge">Web App</span>
+              </div>
+              <div class="portfolio-body">
+                <h3>FinFlow SaaS Dashboard</h3>
+                <p>Real-time invoicing and cashflow platform for modern SMEs with automated Stripe &amp; local bank reconciliation.</p>
+                <div class="portfolio-meta">
+                  <span class="meta-result">+190% Signups</span>
+                  <a href="#contact" class="meta-link" data-project="FinFlow SaaS Dashboard">Request Similar &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="portfolio-card reveal" data-category="mobile">
+              <div class="portfolio-thumb thumb-cravecart">
+                <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="400" height="240" fill="#FFF7ED"/>
+                  <rect x="135" y="18" width="130" height="204" rx="22" fill="#0F172A"/>
+                  <rect x="145" y="30" width="110" height="180" rx="15" fill="#FFFFFF"/>
+                  <rect x="176" y="37" width="48" height="6" rx="3" fill="#E2E8F0"/>
+                  <rect x="157" y="54" width="86" height="54" rx="10" fill="#FF4D2D"/>
+                  <circle cx="182" cy="81" r="14" fill="#FFF7ED" fill-opacity="0.3"/>
+                  <rect x="202" y="71" width="32" height="7" rx="3.5" fill="#FFFFFF"/>
+                  <rect x="202" y="84" width="22" height="5" rx="2.5" fill="#FED7AA"/>
+                  <rect x="157" y="120" width="40" height="42" rx="8" fill="#FEF3C7"/>
+                  <rect x="203" y="120" width="40" height="42" rx="8" fill="#DCFCE7"/>
+                  <rect x="157" y="174" width="86" height="24" rx="12" fill="#0F172A"/>
+                  <circle cx="88" cy="120" r="28" fill="#FDBA74" fill-opacity="0.45"/>
+                  <circle cx="318" cy="82" r="20" fill="#FB923C" fill-opacity="0.35"/>
+                </svg>
+                <span class="portfolio-badge">Mobile App</span>
+              </div>
+              <div class="portfolio-body">
+                <h3>CraveCart Express Delivery</h3>
+                <p>15-minute grocery &amp; food ordering mobile app (iOS + Android) with live rider map tracking and instant checkout.</p>
+                <div class="portfolio-meta">
+                  <span class="meta-result">4.9★ App Rating</span>
+                  <a href="#contact" class="meta-link" data-project="CraveCart Mobile App">Request Similar &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="portfolio-card reveal" data-category="ai">
+              <div class="portfolio-thumb thumb-supportiq">
+                <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="400" height="240" fill="#F5F3FF"/>
+                  <rect x="34" y="30" width="332" height="180" rx="16" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2"/>
+                  <rect x="54" y="54" width="160" height="36" rx="12" fill="#F1F5F9"/>
+                  <rect x="68" y="68" width="110" height="8" rx="4" fill="#64748B"/>
+                  <rect x="158" y="104" width="188" height="42" rx="12" fill="#7C3AED"/>
+                  <rect x="174" y="118" width="136" height="7" rx="3.5" fill="#FFFFFF"/>
+                  <rect x="174" y="131" width="84" height="6" rx="3" fill="#DDD6FE"/>
+                  <rect x="54" y="160" width="210" height="30" rx="15" fill="#EDE9FE"/>
+                  <circle cx="74" cy="175" r="7" fill="#7C3AED"/>
+                  <rect x="90" y="171" width="144" height="8" rx="4" fill="#6D28D9"/>
+                </svg>
+                <span class="portfolio-badge">AI Solution</span>
+              </div>
+              <div class="portfolio-body">
+                <h3>SupportIQ AI Sales Copilot</h3>
+                <p>Multilingual English &amp; Roman Urdu AI assistant connected to WhatsApp that answers queries and books demos automatically.</p>
+                <div class="portfolio-meta">
+                  <span class="meta-result">78% Auto-Resolved</span>
+                  <a href="#contact" class="meta-link" data-project="SupportIQ AI Copilot">Request Similar &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4 -->
+            <article class="portfolio-card reveal" data-category="web">
+              <div class="portfolio-thumb thumb-luxedwell">
+                <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="400" height="240" fill="#ECFDF5"/>
+                  <rect x="32" y="26" width="336" height="188" rx="16" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+                  <rect x="50" y="44" width="160" height="150" rx="12" fill="#065F46"/>
+                  <path d="M84 156 L130 112 L176 156 Z" fill="#34D399"/>
+                  <rect x="106" y="146" width="48" height="32" fill="#ECFDF5"/>
+                  <rect x="228" y="54" width="118" height="14" rx="7" fill="#0F172A"/>
+                  <rect x="228" y="80" width="96" height="9" rx="4.5" fill="#94A3B8"/>
+                  <rect x="228" y="100" width="110" height="9" rx="4.5" fill="#CBD5E1"/>
+                  <rect x="228" y="132" width="112" height="36" rx="10" fill="#10B981"/>
+                  <rect x="252" y="146" width="64" height="8" rx="4" fill="#FFFFFF"/>
+                </svg>
+                <span class="portfolio-badge">Web + SEO</span>
+              </div>
+              <div class="portfolio-body">
+                <h3>LuxeDwell Property Portal</h3>
+                <p>Interactive real-estate showcase with virtual map filtering, mortgage calculators, and #1 local SEO rankings.</p>
+                <div class="portfolio-meta">
+                  <span class="meta-result">4.1x Organic Leads</span>
+                  <a href="#contact" class="meta-link" data-project="LuxeDwell Property Portal">Request Similar &rarr;</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PRICING SECTION ==================== -->
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Transparent Packages</span>
+            <h2 class="section-title">Simple Pricing, Zero Surprises</h2>
+            <p class="section-subtitle">
+              Pick a launch-ready package or request a custom quote tailored to your goals.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Plan 1 -->
+            <article class="pricing-card reveal">
+              <div class="pricing-top">
+                <span class="plan-name">Starter Website</span>
+                <div class="plan-price">$499 <span>/ project</span></div>
+                <p class="plan-desc">Perfect for startups, local businesses, and personal brands going online fast.</p>
+              </div>
+              <ul class="plan-features">
+                <li>Custom 5-Section Modern Responsive Site</li>
+                <li>WhatsApp + Lead Capture Form</li>
+                <li>On-Page SEO &amp; Speed Optimization</li>
+                <li>7-Day Fast Delivery + 30 Days Support</li>
+              </ul>
+              <a href="#contact" class="btn btn-outline btn-block plan-select-btn" data-plan="Starter Website ($499)">Choose Starter</a>
+            </article>
+
+            <!-- Plan 2 (Featured) -->
+            <article class="pricing-card pricing-featured reveal">
+              <span class="featured-ribbon">Most Popular</span>
+              <div class="pricing-top">
+                <span class="plan-name">Business Growth Pro</span>
+                <div class="plan-price">$1,299 <span>/ project</span></div>
+                <p class="plan-desc">Full web experience, CMS/e-commerce, analytics, and AI lead chatbot included.</p>
+              </div>
+              <ul class="plan-features">
+                <li>Multi-Page Custom Web App or Store</li>
+                <li>AI WhatsApp / Web Lead Assistant</li>
+                <li>Full Technical SEO + Analytics Setup</li>
+                <li>Priority Launch + 90 Days Support</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary btn-block plan-select-btn" data-plan="Business Growth Pro ($1,299)">Get Started Pro</a>
+            </article>
+
+            <!-- Plan 3 -->
+            <article class="pricing-card reveal">
+              <div class="pricing-top">
+                <span class="plan-name">Mobile App &amp; AI Custom</span>
+                <div class="plan-price">Custom <span>/ quote</span></div>
+                <p class="plan-desc">End-to-end iOS/Android mobile apps, custom SaaS products, and enterprise AI workflows.</p>
+              </div>
+              <ul class="plan-features">
+                <li>Dedicated Product &amp; Engineering Squad</li>
+                <li>iOS, Android &amp; Cloud Backend APIs</li>
+                <li>Custom LLM Agents &amp; Data Pipelines</li>
+                <li>Ongoing Scaling &amp; SLA Support</li>
+              </ul>
+              <a href="#contact" class="btn btn-outline btn-block plan-select-btn" data-plan="Mobile App & AI Custom">Request Custom Quote</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CONTACT / LEAD FORM ==================== -->
+      <section class="section section-alt" id="contact">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <span class="section-eyebrow">Let's Build Together</span>
+            <h2 class="section-title">Tell Us What You Want to Launch</h2>
+            <p class="section-subtitle">
+              Drop a quick message and we’ll reply within 2 hours with a clear timeline, cost estimate, and ideas for your project.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-mini-card">
+                <span class="cm-icon">💬</span>
+                <div>
+                  <strong>WhatsApp Direct</strong>
+                  <span>+92 300 1234567 (Instant Reply)</span>
+                </div>
+              </div>
+              <div class="contact-mini-card">
+                <span class="cm-icon">✉️</span>
+                <div>
+                  <strong>Email Us</strong>
+                  <span>hello@lumixatech.com</span>
+                </div>
+              </div>
+              <div class="contact-mini-card">
+                <span class="cm-icon">⚡</span>
+                <div>
+                  <strong>Response Time</strong>
+                  <span>Under 2 Hours (Mon – Sat)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <form id="leadForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="leadName">Your Name *</label>
+                  <input type="text" id="leadName" name="name" placeholder="e.g. Ali Raza" required />
+                </div>
+                <div class="form-group">
+                  <label for="leadContact">Email or WhatsApp *</label>
+                  <input type="text" id="leadContact" name="contact" placeholder="ali@company.com or +92..." required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="leadService">Service Needed</label>
+                <select id="leadService" name="service">
+                  <option value="Web Development">Web Development</option>
+                  <option value="Mobile Apps">Mobile Apps (iOS &amp; Android)</option>
+                  <option value="AI & Data Science">AI &amp; Data Science / Chatbot</option>
+                  <option value="SEO & Digital Marketing">SEO &amp; Digital Marketing</option>
+                  <option value="Full Package">Complete Business Launch Package</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="leadMessage">Project Details *</label>
+                <textarea id="leadMessage" name="message" rows="4" placeholder="Tell us a bit about your business, goals, or timeline..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                  Send Free Quote Request
+                </button>
+              </div>
+
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#hero" class="nav-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="36" height="36" rx="10" fill="#0F172A"/>
+                <path d="M10 25V11H14.5V21H22.5V25H10Z" fill="#FFFFFF"/>
+                <circle cx="24" cy="13" r="4" fill="#FF4D2D"/>
+              </svg>
+            </span>
+            <span class="brand-text">Lumixa<span class="text-accent">Tech</span></span>
+          </a>
+          <p>Modern websites, mobile apps &amp; AI solutions built to grow ambitious businesses.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+          <button id="footerReplayIntroBtn" type="button" class="footer-replay-link">
+            Watch "Website Bnwalo!" Intro Again 🔊
+          </button>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>&copy; <span id="currentYear"></span> LumixaTech. All rights reserved.</span>
+        <span>Crafted with speed &amp; personality.</span>
+      </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP + QUICK SOUND CORNER ==================== -->
+    <div class="floating-dock">
+      <button id="cornerSoundReplayBtn" class="floating-sound-btn" type="button" title="Hear 'Website Bnwalo!' again" aria-label="Replay Website Bnwalo voice">
+        🔊
+      </button>
+
+      <a
+        class="floating-whatsapp"
+        href="https://wa.me/923001234567?text=Salam%20LumixaTech!%20Website%20bnwani%20hai."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with LumixaTech on WhatsApp"
+      >
+        <span class="wa-tooltip">WhatsApp Us!</span>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
